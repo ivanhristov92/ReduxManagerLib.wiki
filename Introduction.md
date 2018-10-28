@@ -5,6 +5,10 @@ In the interest of saving time different tools have emerged attempting to facili
 
 So, what are the main problems that may cause an ambitious green project to stray and into the swamps before it even takes off. The first factor is indirection. Not knowing where to each part of the code belongs. Is it in the action creator, the side effects layer, the REST API agent, middleware, etc. Then comes inconsistency - you write it once here, once - there, just to get it to work initially, then it lives there. Finally - the sheer size of the code. Luckily, with a few proper convention rules in place some of this frustration disappears. But consistency and leaner code base can only be achieved with reasonable abstractions - and they must be extendable to be of any service in the first place.
 
+## Technical Goals
+1. Keep things as simple as possible. Start with the leanest defaults and provide ways for extension and overriding.
+2. Favor lean system design to allow seamless interoperability with other systems.
+
 
 ## Core Concepts
 
