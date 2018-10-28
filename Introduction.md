@@ -57,14 +57,14 @@ _All modules/layers are configurable in terms of error handling, a custom handle
 
 ## Examples
 
-Here is how a simple configuration could look, if we imagine we want to make a Blog Post model:
+**Configuration** - here is how a simple configuration could look, if we imagine we want to make a Blog Post model:
 ![blog-post-code](https://raw.githubusercontent.com/ivanhristov92/ReduxManagerLib/master/images/code.png)
 
 **We need to connect the reducer and we are ready!**
 
 _Note that rest api calls are imported from a custom file called "blog-post-rest-api.js". We need to configure this "layer", so that our ReduxManagerLib can do actual communication with the backend._
 
-Here is an example of a simple "rest api" communicator for our BlogPost model:
+**Rest API communicator** - Here is an example of a  **simple "rest api" communicator** for our BlogPost model:
 
 ![](https://raw.githubusercontent.com/ivanhristov92/ReduxManagerLib/master/images/code2.png)
 
@@ -74,4 +74,6 @@ In this example [normalizr](https://github.com/paularmstrong/normalizr) is the l
 
 Also, [superagent](https://github.com/visionmedia/superagent) is used for AJAX requests.
 
+**Connecting with React** - as usual:
 
+![](https://raw.githubusercontent.com/ivanhristov92/ReduxManagerLib/master/images/code3.png)
