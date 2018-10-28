@@ -11,9 +11,9 @@ So, what are the main problems that may cause an ambitious green project to stra
 
 
 ## Core Concepts
-Models, or data models, in many cases represent a single table in a database, although not necessarily. The backend of an app often provides such models as Users, Blog Posts, Categories, Events, etc. The user can query all Blog Posts, or query just one - they can perform create, read, update and delete (CRUD) operations on those models. ReduxManagerLib provides a run-time generated mechanism for that.
+**Models**, or data models, in many cases represent a single table in a database, although not necessarily. The backend of an app often provides such models as Users, Blog Posts, Categories, Events, etc. The user can query all Blog Posts, or query just one - they can perform create, read, update and delete (CRUD) operations on those models. ReduxManagerLib provides a run-time generated mechanism for that.
 
-Keeping track of the data related to a model is done by redux, via reducers, actions, selectors, etc. To add predictability to these components a set of conventions is utilized, whose goal is also to keep each component as lean as possible. Conventions make abstractions possible, which in turn create consistency. These conventions and their associated redux components are called "layers" or "modules" throught ReduxManagerLib. 
+Keeping track of the data related to a model is done by redux, via reducers, actions, selectors, etc. To add predictability to these components a set of **conventions** is utilized, whose goal is also to keep each component as lean as possible. Conventions make abstractions possible, which in turn create consistency. These conventions and their associated redux components are called "layers" or "modules" throught ReduxManagerLib. 
 
 * ### Data shape
 ReduxManagerLib assumes that you are keeping your [data normalized](https://redux.js.org/recipes/structuringreducers/normalizingstateshape). 
@@ -26,13 +26,36 @@ Rest calls are usually executed from [thunks](https://github.com/reduxjs/redux-t
 That being said, rest calls often involve data transformation as per the needs of the application, such as deserialization, renaming/omitting properties, normalization, etc. This is why, by executing all of these operations withing the Rest Api Layer, a lot of burden falls off of the rest of the application, making it leaner and simpler.
 
 * ### Naming
-a. Models – any string (“ModelName”)
-b. Action Types – ModelName/SOME_ACTION__STATE
-= states – SUCCESS, FAILURE
-c. Action Creators – ModelName.(verb + State) : MyModel.(create | createSuccess)()
-= verbs – create, read, update, delete
-= states – Success, Failure
-d. Selectors – all selectors begin with “get”
-= verbs – getOne, getSome, getAll, getCount
+Any naming convention will do, as long as it is kept consistent, and ideally, intuitive for as many developers as possible. The following are implemented in ReduxManagerLib:
+
+1. models – any non-empty string (“ModelName”), preferably in [pascal case](https://en.wiktionary.org/wiki/Pascal_case)
+
+2. action types – ModelName/SOME_ACTION__STATE
+Start with the model name, followed by a forward slash and then the actual action. The "actual action" is in capital letters, words are separated with underscores, and states ("SUCCESS" or "FAILURE") are attached in the end, preceded by a double underscore.
+
+3. action creators – MyModel.create()
+Action creators are named as foolows: create, read, update, delete
+
+4. selectors – all selectors begin with “get” and the size of the selection is denoted with "one", "some" or "all". They are all in [camel case](https://en.wikipedia.org/wiki/Camel_case).
+
+* ### Actions
+The structure of actions used by default in ReduxManagerLib is inspired by the [standard flux action](https://github.com/redux-utilities/flux-standard-action). It includes 'type', 'payload' and 'error' as properties. 'meta' is considered for future addition. In contrast with the 'standard flux action', the ones that have an 'error' property actually carry the error, rather than a boolean flag.
+
+* ### Error Handling
+**Custom error types** - There are types of errors. Errors occurring during module initialization, and errors occurring during operation, later. Errors occurring during module initialization are not handled, they are thrown to help the developer correct their mistakes. They are instances of ModuleInitializationError.
+
+Errors which take place during the operation of the module are caught and emitted globally. They don't crash the app and provide meaningful messages and details for the developer to find the error efficiently (UnexpectedRuntimeError).
+
+**400/500-ish responses** from the server are only rejected promises.
+
+**Reducer errors** - errors inside the reducer return the last state, plus an error property, that keeps the error. In addition, by default, the error is emitted globally.
+
+**Selector errors** - run-time errors inside selectors get caught and emitted globally. A default value is returned.
+
+_All modules/layers are configurable in terms of error handling, a custom handler can be passed during initialization time._
+
 
 ## Examples
+
+Here is how a simple configuration could look, if we imagine we want to make a Blog Post model:
+
