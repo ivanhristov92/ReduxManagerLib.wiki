@@ -78,3 +78,5 @@ Also, [superagent](https://github.com/visionmedia/superagent) is used for AJAX r
 **Connecting with React** - as usual:
 
 ![](https://raw.githubusercontent.com/ivanhristov92/ReduxManagerLib/master/images/code3.png)
+
+FOR A COMPLETE DEMO CHECKOUT THE DEMOS REPOSITORY: https://github.com/ivanhristov92/ReduxManagerLibDemos
