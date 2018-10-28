@@ -11,8 +11,27 @@ So, what are the main problems that may cause an ambitious green project to stra
 
 
 ## Core Concepts
-Models, or data models, in many cases represent a single table in a database, although not necessarily. The backend of an app often provides such models as Users, Blog Posts, Categories, Events, etc. The user can query all Blog Posts, or query just one - they can perform create, read, update and delete (CRUD) operations on those models.
+Models, or data models, in many cases represent a single table in a database, although not necessarily. The backend of an app often provides such models as Users, Blog Posts, Categories, Events, etc. The user can query all Blog Posts, or query just one - they can perform create, read, update and delete (CRUD) operations on those models. ReduxManagerLib provides a run-time generated mechanism for that.
 
-Keeping track of the data related to a model is done by redux, via reducers, actions, selectors, etc. To add predictability to these components a set of conventions is utilized, whose goal is also to keep each component as lean as possible.
+Keeping track of the data related to a model is done by redux, via reducers, actions, selectors, etc. To add predictability to these components a set of conventions is utilized, whose goal is also to keep each component as lean as possible. Conventions make abstractions possible, which in turn create consistency.
+
+* ### Data shape
+ReduxManagerLib assumes that you are keeping your [data normalized](https://redux.js.org/recipes/structuringreducers/normalizingstateshape). 
+Without normalization of the data
+1. the [selectors](https://redux.js.org/recipes/computingderiveddata) need to be custom made. [Read more.](https://hackernoon.com/selectors-in-redux-are-a-must-d6b0637c79b7)
+2. the reducers too – for each model, as we will not know the structure of the data beforehand.
+
+* ### Rest Calls
+Rest calls are usually executed from [thunks](https://github.com/reduxjs/redux-thunk), [sagas](https://github.com/redux-saga/redux-saga), [epics (redux-observable)](https://redux-observable.js.org/) or [promises inside actions](https://www.npmjs.com/package/redux-promise-middleware).
+- Rest Api calls are executed inside functions, and arranged in a module, that the system can work with. There is going to be an interface and test suit to ensure that interface.
+- The functions must return promises, as promises can be used inside observables and sagas – and are the simplest to work with. 
+- All resolved data returned by the rest api function must be in normalized form, for the system to be able to work with it.
+- Error messages occurring in rest calls must come from in rejected promises only. If the need be, an adapter is implemented.
+- rest api function arguments are as follows:
+	= create(data: [Object]){} 
+	= read(); read([id: any]){}
+	= update([id: any], data: Object)
+	= delete([id: any])
+
 
 ## Examples
