@@ -13,7 +13,7 @@ So, what are the main problems that may cause an ambitious green project to stra
 ## Core Concepts
 Models, or data models, in many cases represent a single table in a database, although not necessarily. The backend of an app often provides such models as Users, Blog Posts, Categories, Events, etc. The user can query all Blog Posts, or query just one - they can perform create, read, update and delete (CRUD) operations on those models. ReduxManagerLib provides a run-time generated mechanism for that.
 
-Keeping track of the data related to a model is done by redux, via reducers, actions, selectors, etc. To add predictability to these components a set of conventions is utilized, whose goal is also to keep each component as lean as possible. Conventions make abstractions possible, which in turn create consistency.
+Keeping track of the data related to a model is done by redux, via reducers, actions, selectors, etc. To add predictability to these components a set of conventions is utilized, whose goal is also to keep each component as lean as possible. Conventions make abstractions possible, which in turn create consistency. These conventions and their associated redux components are called "layers" or "modules" throught ReduxManagerLib. 
 
 * ### Data shape
 ReduxManagerLib assumes that you are keeping your [data normalized](https://redux.js.org/recipes/structuringreducers/normalizingstateshape). 
@@ -22,16 +22,17 @@ Without normalization of the data
 2. the reducers too – for each model, as we will not know the structure of the data beforehand.
 
 * ### Rest Calls
-Rest calls are usually executed from [thunks](https://github.com/reduxjs/redux-thunk), [sagas](https://github.com/redux-saga/redux-saga), [epics (redux-observable)](https://redux-observable.js.org/) or [promises inside actions](https://www.npmjs.com/package/redux-promise-middleware).
-- Rest Api calls are executed inside functions, and arranged in a module, that the system can work with. There is going to be an interface and test suit to ensure that interface.
-- The functions must return promises, as promises can be used inside observables and sagas – and are the simplest to work with. 
-- All resolved data returned by the rest api function must be in normalized form, for the system to be able to work with it.
-- Error messages occurring in rest calls must come from in rejected promises only. If the need be, an adapter is implemented.
-- rest api function arguments are as follows:
-	= create(data: [Object]){} 
-	= read(); read([id: any]){}
-	= update([id: any], data: Object)
-	= delete([id: any])
+Rest calls are usually executed from [thunks](https://github.com/reduxjs/redux-thunk), [sagas](https://github.com/redux-saga/redux-saga), [epics (redux-observable)](https://redux-observable.js.org/) or [promises inside actions](https://www.npmjs.com/package/redux-promise-middleware) - mechanisms that allow asynchronous execution and isolate [side effects](https://en.wikipedia.org/wiki/Side_effect_(computer_science)), leaving the rest of the application relatively [pure](https://en.wikipedia.org/wiki/Pure_function).
+That being said, rest calls often involve data transformation as per the needs of the application, such as deserialization, renaming/omitting properties, normalization, etc. This is why, by executing all of these operations withing the Rest Api Layer, a lot of burden falls off of the rest of the application, making it leaner and simpler.
 
+* ### Naming
+a. Models – any string (“ModelName”)
+b. Action Types – ModelName/SOME_ACTION__STATE
+= states – SUCCESS, FAILURE
+c. Action Creators – ModelName.(verb + State) : MyModel.(create | createSuccess)()
+= verbs – create, read, update, delete
+= states – Success, Failure
+d. Selectors – all selectors begin with “get”
+= verbs – getOne, getSome, getAll, getCount
 
 ## Examples
