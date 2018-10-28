@@ -13,4 +13,6 @@ So, what are the main problems that may cause an ambitious green project to stra
 ## Core Concepts
 Models, or data models, in many cases represent a single table in a database, although not necessarily. The backend of an app often provides such models as Users, Blog Posts, Categories, Events, etc. The user can query all Blog Posts, or query just one - they can perform create, read, update and delete (CRUD) operations on those models.
 
+Keeping track of the data related to a model is done by redux, via reducers, actions, selectors, etc. To add predictability to these components a set of conventions is utilized, whose goal is also to keep each component as lean as possible.
+
 ## Examples
