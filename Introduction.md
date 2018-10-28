@@ -64,4 +64,14 @@ Here is how a simple configuration could look, if we imagine we want to make a B
 
 _Note that rest api calls are imported from a custom file called "blog-post-rest-api.js". We need to configure this "layer", so that our ReduxManagerLib can do actual communication with the backend._
 
+Here is an example of a simple "rest api" communicator for our BlogPost model:
+
+![](https://raw.githubusercontent.com/ivanhristov92/ReduxManagerLib/master/images/code2.png)
+
+_The only necessary transformation here is the **normalization**. All the rest is there to illustrate where you can do more of it._
+
+In this example [normalizr](https://github.com/paularmstrong/normalizr) is the library of choice for normalizing and transforming the data before that. This is the go-to library for this kind of things, when dealing with redux.
+
+Also, [superagent](https://github.com/visionmedia/superagent) is used for AJAX requests.
+
 
